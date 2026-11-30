@@ -184,3 +184,97 @@ let value = Object.values(student1);
 console.log(values ,"=>", value)
 console.log(student1.hasOwnProperty("name"))
 
+let student_cg = {
+    name : "Adarsh Anand",
+    scores : [91,93,99],
+    averageMarks(){
+        let total = 0;
+        for (let i = 0 ; i < this.scores.length ; i++){
+            total += this.scores[i] 
+        }
+        let avg = total/this.scores.length;
+        return avg
+    }
+}
+console.log(student_cg.averageMarks())
+
+let data = {
+    name : "Ankit"
+}
+console.log(data["name"])
+let key = "name";
+
+console.log(data[key])
+
+const menu = {
+    1 : "Adarsh",
+    10 : "Hello world",
+    cafe : "Coding Gita Cafe"
+}
+let Arr = Object.keys(menu)
+console.log(Arr)
+console.log(Object.values(menu))
+
+const Data = [
+    {city :"Ahmedabad",temp: [32, 43, 41] },
+    {city :"Pune",temp: [42, 37, 43] }
+]
+console.log(Data[1].temp[2])
+
+const profile = {
+    name : "Ravi Kishan",
+    babu(){
+        return "Hello" + "Everyone. I am " + this.name 
+
+    }
+}
+console.log(profile.babu())
+console.log(profile.hasOwnProperty("name"))  //true
+
+
+let object2_2 ={
+    name : "Adarsh",
+    courses : ["Civil", "Mechanical", "Electrical"]
+}
+console.log(object2_2[1])  //Treating Object as an Array
+console.log(object2_2.courses)  //Treating Array as an Object
+
+
+let book ={
+    title : "Harry",
+    author : "J K Rowling",
+    price : 450
+}
+console.log(Object.values(book))
+
+let object1_1_1 = {
+    Price : 130,
+    discountPrice(){
+        return (this.Price-50)
+    }
+}
+console.log(object1_1_1.discountPrice())
+
+// Create an array of 5 student objects containing name and marks. Print names and marks using a loop.
+
+let Students = [
+    {name : "A", marks : 98},
+    {name : "b", marks : 89},
+    {name : "C", marks : 94},
+    {name : "d", marks : 87},
+    {name : "E", marks : 67},
+]
+for (let i = 0; i < Students.length; i++) {
+    
+
+    Students[i].address = {
+    city : "Pune",
+    PINCode : 411001
+    }
+    const data = Students[i].name + "=>" + Students[i].marks + "     <<" + Students[i].address.city + ">>";
+    console.log(data);
+}
+// console.log(Students)
+// // Add an address object inside each student.
+
+// console.log(Object.keys[Students] + "=>" + Object.keys[Students])

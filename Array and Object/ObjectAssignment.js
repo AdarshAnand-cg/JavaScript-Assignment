@@ -1,6 +1,6 @@
 
 // ====================================================================================================================================
-// 1Section 1: What Is an Object?
+// Section 1: What Is an Object?
 // ====================================================================================================================================
 
 //----------------------------Question => 1.1----------------------------
@@ -615,7 +615,708 @@ let object9_5 ={
 console.log(object9_5.getDetails())
 
 
+// ====================================================================================================================================
+// Section 10: Looping Through an Object
+// ====================================================================================================================================
+
+//----------------------------Question => 10.1----------------------------
+
+let student10_1 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Muzaffarpur",
+    course: "B.Tech"
+};
+
+for(let key10_1 in student10_1){
+    console.log(key10_1);
+}
+
+
+//----------------------------Question => 10.2----------------------------
+
+let student10_2 = {
+    name: "Rahul",
+    age: 20,
+    city: "Delhi",
+    course: "BCA"
+};
+
+for(let key10_2 in student10_2){
+    console.log(student10_2[key10_2]);
+}
+
+
+//----------------------------Question => 10.3----------------------------
+
+let student10_3 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar",
+    course: "B.Tech"
+};
+
+for(let key10_3 in student10_3){
+    console.log(key10_3 + ": " + student10_3[key10_3]);
+}
+
+
+//----------------------------Question => 10.4----------------------------
+
+let object10_4 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar",
+    course: "B.Tech",
+    marks: 95
+};
+
+let count10_4 = 0;
+
+for(let key10_4 in object10_4){
+    count10_4++;
+}
+
+console.log("Total Properties: " + count10_4);
+
+
+//----------------------------Question => 10.5----------------------------
+
+let object10_5 = {
+    name: "Adarsh",
+    age: 18,
+    marks: 95,
+    city: "Bihar",
+    percentage: 95.5,
+    course: "B.Tech"
+};
+
+for(let key10_5 in object10_5){
+    if(typeof object10_5[key10_5] === "number"){
+        console.log(key10_5 + ": " + object10_5[key10_5]);
+    }
+}
 
 
 
+// ====================================================================================================================================
+// Section 11: Nested Objects
+// ====================================================================================================================================
 
+//----------------------------Question => 11.1----------------------------
+
+let student11_1 = {
+    name: "Adarsh",
+    age: 18,
+    address: {
+        city: "Muzaffarpur",
+        pincode: 842001
+    }
+};
+
+console.log(student11_1);
+
+
+//----------------------------Question => 11.2----------------------------
+
+let student11_2 = {
+    name: "Rahul",
+    address: {
+        city: "Delhi",
+        pincode: 110001
+    }
+};
+
+console.log(student11_2.address.city);
+
+
+//----------------------------Question => 11.3----------------------------
+
+let company11_3 = {
+    name: "Google",
+    address: {
+        city: "California",
+        country: "USA"
+    },
+    employees: ["Rahul", "Adarsh", "Aman"]
+};
+
+console.log(company11_3);
+
+
+//----------------------------Question => 11.4----------------------------
+
+let object11_4 = {
+    name: "Adarsh",
+    address: {
+        city: "Bihar",
+        pincode: 842001
+    },
+    course: "B.Tech"
+};
+
+for(let key11_4 in object11_4.address){
+    console.log(key11_4 + ": " + object11_4.address[key11_4]);
+}
+
+
+//----------------------------Question => 11.5----------------------------
+
+let object11_5 = {
+    name: "Adarsh",
+    education: {
+        college: {
+            department: {
+                branch: "Computer Science"
+            }
+        }
+    }
+};
+
+console.log(object11_5.education.college.department.branch);
+
+
+
+// ====================================================================================================================================
+// Section 12: Array of Objects
+// ====================================================================================================================================
+
+//----------------------------Question => 12.1----------------------------
+
+let students12_1 = [
+    {
+        name: "Adarsh",
+        age: 18,
+        marks: 95
+    },
+    {
+        name: "Rahul",
+        age: 19,
+        marks: 85
+    },
+    {
+        name: "Aman",
+        age: 20,
+        marks: 90
+    }
+];
+
+console.log(students12_1[0].name);
+
+
+//----------------------------Question => 12.2----------------------------
+
+let students12_2 = [
+    {
+        name: "Adarsh",
+        marks: 95
+    },
+    {
+        name: "Rahul",
+        marks: 85
+    },
+    {
+        name: "Aman",
+        marks: 90
+    }
+];
+
+for(let i12_2 = 0; i12_2 < students12_2.length; i12_2++){
+    console.log("Name: " + students12_2[i12_2].name);
+    console.log("Marks: " + students12_2[i12_2].marks);
+}
+
+
+//----------------------------Question => 12.3----------------------------
+
+let products12_3 = [
+    {
+        name: "Laptop",
+        price: 50000
+    },
+    {
+        name: "Mobile",
+        price: 20000
+    },
+    {
+        name: "Keyboard",
+        price: 1500
+    }
+];
+
+for(let i12_3 = 0; i12_3 < products12_3.length; i12_3++){
+    console.log(products12_3[i12_3].name);
+}
+
+
+//----------------------------Question => 12.4----------------------------
+
+let students12_4 = [
+    {
+        name: "Adarsh",
+        marks: 95
+    },
+    {
+        name: "Rahul",
+        marks: 85
+    },
+    {
+        name: "Aman",
+        marks: 90
+    }
+];
+
+let highest12_4 = students12_4[0];
+
+for(let i12_4 = 1; i12_4 < students12_4.length; i12_4++){
+    if(students12_4[i12_4].marks > highest12_4.marks){
+        highest12_4 = students12_4[i12_4];
+    }
+}
+
+console.log("Highest Scoring Student: " + highest12_4.name);
+console.log("Marks: " + highest12_4.marks);
+
+
+//----------------------------Question => 12.5----------------------------
+
+let students12_5 = [
+    {
+        name: "Adarsh",
+        marks: 95
+    },
+    {
+        name: "Rahul",
+        marks: 85
+    },
+    {
+        name: "Aman",
+        marks: 90
+    },
+    {
+        name: "Nikhil",
+        marks: 80
+    },
+    {
+        name: "Rohan",
+        marks: 100
+    }
+];
+
+let total12_5 = 0;
+
+for(let i12_5 = 0; i12_5 < students12_5.length; i12_5++){
+    total12_5 += students12_5[i12_5].marks;
+}
+
+let average12_5 = total12_5 / students12_5.length;
+
+console.log("Total Marks: " + total12_5);
+console.log("Average Marks: " + average12_5);
+
+
+
+// ====================================================================================================================================
+// Section 13: Objects vs Arrays
+// ====================================================================================================================================
+
+//----------------------------Question => 13.1----------------------------
+
+// Object is the correct choice when we want to store
+// different properties of a single person.
+
+let person13_1 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar",
+    course: "B.Tech"
+};
+
+console.log(person13_1);
+
+
+//----------------------------Question => 13.2----------------------------
+
+// Array is the correct choice when we want to store
+// multiple values in an ordered collection.
+
+let subjects13_2 = ["HTML", "CSS", "JavaScript", "Python"];
+
+console.log(subjects13_2);
+
+
+//----------------------------Question => 13.3----------------------------
+
+let book13_3 = {
+    title: "Game Of Thrones",
+    author: "R R Martin",
+    pages: 500
+};
+
+let books13_3 = [
+    "Game Of Thrones",
+    "Harry Potter",
+    "The Hobbit"
+];
+
+console.log(book13_3);
+console.log(books13_3);
+
+
+//----------------------------Question => 13.4----------------------------
+
+// Object stores data in key-value pairs.
+// Array stores data in an ordered collection using indexes.
+
+// Example of Object
+
+let object13_4 = {
+    name: "Adarsh",
+    age: 18
+};
+
+// Example of Array
+
+let array13_4 = ["Adarsh", 18];
+
+console.log(object13_4);
+console.log(array13_4);
+
+
+//----------------------------Question => 13.5----------------------------
+
+// If we want to store details of one employee,
+// we should use an object.
+
+// If we want to store details of multiple employees,
+// we should use an array of objects.
+
+let employee13_5 = {
+    name: "Rahul",
+    salary: 30000,
+    department: "IT"
+};
+
+let employees13_5 = [
+    {
+        name: "Rahul",
+        salary: 30000
+    },
+    {
+        name: "Aman",
+        salary: 40000
+    },
+    {
+        name: "Adarsh",
+        salary: 50000
+    }
+];
+
+console.log(employee13_5);
+console.log(employees13_5);
+
+
+
+// ====================================================================================================================================
+// Section 14: Checking Properties & Getting Keys / Values
+// ====================================================================================================================================
+
+//----------------------------Question => 14.1----------------------------
+
+let student14_1 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar"
+};
+
+console.log("age" in student14_1);
+
+
+//----------------------------Question => 14.2----------------------------
+
+let student14_2 = {
+    name: "Rahul",
+    age: 20,
+    city: "Delhi",
+    course: "BCA"
+};
+
+console.log(Object.keys(student14_2));
+
+
+//----------------------------Question => 14.3----------------------------
+
+let student14_3 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar"
+};
+
+// Object.values()
+
+console.log(Object.values(student14_3));
+
+// Object.entries()
+
+console.log(Object.entries(student14_3));
+
+
+//----------------------------Question => 14.4----------------------------
+
+let student14_4 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar"
+};
+
+if("age" in student14_4){
+    console.log(student14_4.age);
+}else{
+    console.log("Not found");
+}
+
+
+//----------------------------Question => 14.5----------------------------
+
+let object14_5 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar",
+    course: "B.Tech",
+    marks: 95
+};
+
+let keys14_5 = Object.keys(object14_5);
+
+console.log("Total Properties: " + keys14_5.length);
+
+
+
+// ====================================================================================================================================
+// Section 15: Complete Example
+// ====================================================================================================================================
+
+//----------------------------Question => 15.1----------------------------
+
+let student15_1 = {
+    name: "Adarsh",
+    scores: [90, 85, 95],
+
+    getTotal: function(){
+        let total15_1 = 0;
+
+        for(let i15_1 = 0; i15_1 < this.scores.length; i15_1++){
+            total15_1 += this.scores[i15_1];
+        }
+
+        return total15_1;
+    }
+};
+
+console.log("Total Marks: " + student15_1.getTotal());
+
+
+//----------------------------Question => 15.2----------------------------
+
+let student15_2 = {
+    name: "Rahul",
+    scores: [80, 90, 85, 95, 100],
+
+    getAverage: function(){
+        let total15_2 = 0;
+
+        for(let i15_2 = 0; i15_2 < this.scores.length; i15_2++){
+            total15_2 += this.scores[i15_2];
+        }
+
+        return total15_2 / this.scores.length;
+    }
+};
+
+console.log("Average Marks: " + student15_2.getAverage());
+
+
+//----------------------------Question => 15.3----------------------------
+
+let student15_3 = {
+    name: "Adarsh",
+    marks: [90, 80, 100, 85],
+
+    getDetails: function(){
+        let total15_3 = 0;
+
+        for(let i15_3 = 0; i15_3 < this.marks.length; i15_3++){
+            total15_3 += this.marks[i15_3];
+        }
+
+        let average15_3 = total15_3 / this.marks.length;
+
+        return {
+            total: total15_3,
+            average: average15_3
+        };
+    }
+};
+
+console.log(student15_3.getDetails());
+
+
+//----------------------------Question => 15.4----------------------------
+
+let student15_4 = {
+    name: "Adarsh",
+    scores: [90, 85, 95, 100, 80],
+
+    getHighest: function(){
+        let highest15_4 = this.scores[0];
+
+        for(let i15_4 = 1; i15_4 < this.scores.length; i15_4++){
+            if(this.scores[i15_4] > highest15_4){
+                highest15_4 = this.scores[i15_4];
+            }
+        }
+
+        return highest15_4;
+    }
+};
+
+console.log("Highest Score: " + student15_4.getHighest());
+
+
+//----------------------------Question => 15.5----------------------------
+
+let student15_5 = {
+    name: "Adarsh",
+    scores: [90, 85, 95, 80, 100],
+
+    getAverage: function(){
+        let total15_5 = 0;
+
+        for(let i15_5 = 0; i15_5 < this.scores.length; i15_5++){
+            total15_5 += this.scores[i15_5];
+        }
+
+        return total15_5 / this.scores.length;
+    },
+
+    getGrade: function(){
+
+        let average15_5 = this.getAverage();
+
+        if(average15_5 >= 80){
+            return "A";
+        }else if(average15_5 >= 60){
+            return "B";
+        }else{
+            return "C";
+        }
+    }
+};
+
+console.log("Name: " + student15_5.name);
+console.log("Average: " + student15_5.getAverage());
+console.log("Grade: " + student15_5.getGrade());
+
+
+
+// ====================================================================================================================================
+// Section 16: Common Mistakes
+// ====================================================================================================================================
+
+//----------------------------Question => 16.1----------------------------
+
+let student16_1 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar"
+};
+
+let key16_1 = "name";
+
+// Incorrect Way
+
+console.log(student16_1.key);
+
+// Correct Way
+
+console.log(student16_1[key16_1]);
+
+
+//----------------------------Question => 16.2----------------------------
+
+let student16_2 = {
+    name: "Adarsh",
+    "student city": "Muzaffarpur",
+    age: 18
+};
+
+// Correct Way
+
+console.log(student16_2["student city"]);
+
+
+//----------------------------Question => 16.3----------------------------
+
+// We should not depend on the order of properties in an object.
+// Properties are accessed using their keys, not their positions.
+
+// Example
+
+let object16_3 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar"
+};
+
+console.log(object16_3.name);
+console.log(object16_3.age);
+console.log(object16_3.city);
+
+
+//----------------------------Question => 16.4----------------------------
+
+let student16_4 = {
+    name: "Adarsh",
+    age: 18,
+
+    getDetails: function(){
+        // Incorrect Way
+        // return name + " is " + age + " years old.";
+
+        // Correct Way
+        return this.name + " is " + this.age + " years old.";
+    }
+};
+
+console.log(student16_4.getDetails());
+
+
+//----------------------------Question => 16.5----------------------------
+
+// Incorrect Code
+
+// let student16_5 = {
+//     name: "Adarsh"
+//     age: 18,
+//     city: "Bihar"
+// };
+
+// Three Mistakes:
+// 1. Missing comma after the name property.
+// 2. Incorrect property access using student16_5.key.
+// 3. Using an undefined variable instead of this.name.
+
+// Correct Code
+
+let student16_5 = {
+    name: "Adarsh",
+    age: 18,
+    city: "Bihar",
+
+    getDetails: function(){
+        return this.name + " is " + this.age + " years old.";
+    }
+};
+
+console.log(student16_5.getDetails());
+console.log(student16_5["city"]);
