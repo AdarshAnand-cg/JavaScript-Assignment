@@ -1,0 +1,493 @@
+// ====================================================================================================================================
+// Section 1: Reference Datatype & Value Datatype
+// ====================================================================================================================================
+
+//----------------------------Question => 1.1----------------------------
+let score1_1 = 85
+let newScore1_1 = score1_1
+newScore1_1 = 95
+console.log(score1_1,newScore1_1)  //85  95
+
+//----------------------------Question => 1.2----------------------------
+let student1_2 = {
+    name : "Chetan",
+    a1_5ge : 21,
+}
+let temp1_2 = student1_2
+temp1_2.name = "Adarsh"
+console.log(student1_2, temp1_2) 
+
+
+//----------------------------Question => 1.3----------------------------
+let marks1_3 = [70, 80, 90]
+let copyMarks1_3 = marks1_3
+copyMarks1_3.push(95)
+console.log(marks1_3,copyMarks1_3)
+
+
+//----------------------------Question => 1.4----------------------------
+let city1_4 = "Pune"
+let newCity1_4 =city1_4
+newCity1_4 = "Mumbai"
+console.log(city1_4, newCity1_4)
+
+
+//----------------------------Question => 1.5----------------------------
+var a1_5 = 40;
+var b1_5 = a1_5;
+b1_5 = 60;
+console.log(a1_5);
+console.log(b1_5);
+// 60
+// 60
+
+
+//----------------------------Question => 1.6----------------------------
+var obj1 = { name: "Priya" };
+var obj2 = obj1;
+obj2.name = "Sneha";
+console.log(obj1.name);
+// Sneha
+
+
+//----------------------------Question => 1.7----------------------------
+// Value Datatype are basically the the primitive datatype in which after reassigning a varible to other variable doesn't make change in previous variable
+// whereas reference datatype are generally the non-primitive datatype in which after reassigning any object/array to any new object/array leads to make 
+// change in previous one.
+
+// ====================================================================================================================================
+// Section 1: Reference Datatype & Value Datatype
+// ====================================================================================================================================
+
+//----------------------------Question => 2.1----------------------------
+
+function updateNumber2_1(number2_1){
+    number2_1 = 100
+
+}
+let variable2_1 = 60
+updateNumber2_1(variable2_1)
+console.log(variable2_1)
+
+//----------------------------Question => 2.2----------------------------
+let student2_2 = {
+    name : "Aqua Hosino",
+    marks : 87
+}
+function updateStudednt2_2(){
+    student2_2.marks = 95
+
+}
+updateStudednt2_2()
+console.log(student2_2)
+
+
+//----------------------------Question => 2.3----------------------------
+let array2_3 = ["Python", "C", "C++", "Java"]
+function function2_3(){
+    array2_3.push("Javascript") 
+}
+function2_3()
+console.log(array2_3)
+
+
+//----------------------------Question => 2.4----------------------------
+let object2_4 = {name : "Ruby Hosino", marks : 78}
+function function2_4(newObject2_4){
+    newObject2_4 = object2_4
+}
+
+
+//----------------------------Question => 2.5----------------------------
+function change(x) {
+    x = 200;
+}
+var num = 50;
+change(num);
+console.log(num); // 50
+
+
+//----------------------------Question => 2.6----------------------------
+function update(obj) {
+    obj.city = "Delhi";
+}
+var person = { city: "Jaipur" };
+update(person);
+console.log(person.city); // Delhi
+
+//----------------------------Question => 2.7----------------------------
+// It is said that JavaScript has only "Call by Value" because  
+
+
+// ====================================================================================================================================
+// Section 3: Immutability & Mutability
+// ====================================================================================================================================
+
+//----------------------------Question => 3.1----------------------------
+user3_1 = {
+    name : "Meera",
+}
+user3_1.name = "Ananya"
+
+//----------------------------Question => 3.2----------------------------
+colors3_2 = ["Red", "Blue"]
+colors3_2.push("Green")
+console.log(colors3_2)
+
+//----------------------------Question => 3.3----------------------------
+student3_3 = {
+    name : "Adarsh Anand",
+    marks : 98
+}
+Object.freeze(student3_3)
+student3_3.name = "Armin Arlett"
+console.log(student3_3)
+
+//----------------------------Question => 3.4----------------------------
+let number3_4 = [10, 20, 30]
+Object.freeze(number3_4)
+
+console.log(number3_4)
+
+//----------------------------Question => 3.5----------------------------
+var str = "Hello";
+str[0] = "h";
+console.log(str);
+// hello
+
+//----------------------------Question => 3.6----------------------------
+var book = { title: "JS" };
+Object.freeze(book);
+book.title = "JavaScript";
+book.pages = 300;
+console.log(book);
+// {title : 'JS'}
+
+//----------------------------Question => 3.7----------------------------
+// Mutable Data :- The Data Which can be Updated means we can can edit its values.Eg:-Array
+// Immutable Data :- The Data which can't be updated means we can't edit its value.Eg:-String 
+
+// ====================================================================================================================================
+// Section 4: Useful Object Built-in Methods
+// ====================================================================================================================================
+
+//----------------------------Question => 4.1----------------------------
+student4_1 = {
+    name : "Mikasa Ackremann",
+    nationality : "Eldians(Ackreman Bloodline)",
+    verse : "Attack On Titan"
+}
+console.log(Object.keys(student4_1))
+
+
+
+//----------------------------Question => 4.2----------------------------
+student4_2 = {
+    name : "Levi Ackremann",
+    nationality : "Eldians(Ackreman Bloodline)",
+    verse : "Attack On Titan"
+}
+console.log(Object.values(student4_2))
+
+//----------------------------Question => 4.3----------------------------
+student4_3 = {
+    name : "Eren Yaeger",
+    nationality : "Eldians",
+    verse : "Attack On Titan"
+}
+console.log(Object.entries(student4_3))
+
+//----------------------------Question => 4.4----------------------------
+student4_4 = {
+    name : "Annie",
+    nationality : "Marleyians",
+    verse : "Attack On Titan"
+}
+var target4_4 = {yearOfRelease: 2013}
+console.log(Object.assign(student4_4,target4_4))
+
+//----------------------------Question => 4.5----------------------------
+var car = {
+    brand: "Tata",
+    model: "Nexon",
+    info: function() {
+        console.log(this.brand + " " + this.model);
+    }
+};
+car.info(); // Tata Nexon
+
+//----------------------------Question => 4.6----------------------------
+var user = { name: "Rohan", age: 22 };
+console.log("name" in user);
+console.log("city" in user);
+// true
+// false
+
+//----------------------------Question => 4.5----------------------------
+// this keyword is used in any function which is inside any object. It is used to use any object property in that function to Return
+
+
+
+// ====================================================================================================================================
+// Section 5: Copying Objects & Arrays
+// ====================================================================================================================================
+
+//----------------------------Question => 5.1----------------------------
+var s1_5_1 = {
+    name : "Kana Arima",
+    marks : 87
+}
+var copyS1_5_1 = Object.assign({},s1_5_1,copyS1_5_1)
+copyS1_5_1.marks = 99
+console.log(s1_5_1,copyS1_5_1)
+
+//----------------------------Question => 5.2----------------------------
+var s1_5_2 = {
+    name : "Mai Karuijawa",
+    marks : 85
+}
+var copyS1_5_2 = {...s1_5_1};
+copyS1_5_2.marks = 91
+console.log(s1_5_2,copyS1_5_2)
+
+//----------------------------Question => 5.3----------------------------
+let arr1_5_3 = [10, 20, 30]
+arr2_5_3 = arr1_5_3.slice(0,0);
+arr2_5_3.push(40)
+console.log(arr1_5_3,arr2_5_3)
+
+//----------------------------Question => 5.4----------------------------
+var arr3_5_3 = [...arr1_5_3];
+arr3_5_3[0] = 99;
+console.log(arr1_5_3,arr3_5_3);       // [10, 20, 30]
+
+//----------------------------Question => 5.5----------------------------
+var obj1 = { x: 10 };
+var obj2 = Object.assign({}, obj1);
+obj2.x = 20;
+console.log(obj1.x);
+console.log(obj2.x);
+// 10
+// 20
+
+//----------------------------Question => 5.6----------------------------
+var a = [1, 2, 3];
+var b = [...a];
+b.push(4);
+console.log(a);
+console.log(b);
+// [ 1, 2, 3 ]
+// [ 1, 2, 3, 4 ]
+
+//----------------------------Question => 5.7----------------------------
+
+// The main difference is that assignment (=) copies the reference to the object7_1 object, whereas Object.assign() and the spread operator (...) create a shallow7_1 copy of the object in a new memory location.
+
+
+
+// ====================================================================================================================================
+// Section 6: JSON
+// ====================================================================================================================================
+
+//----------------------------Question => 6.1---------------------------
+var student6_1 = { name: "Rimuru", age: 10, city : "Tempest" };
+var jsonStr = JSON.stringify(student6_1);
+console.log(jsonStr); 
+
+//----------------------------Question => 6.2---------------------------
+var obj6_2 = JSON.parse(jsonStr);
+console.log(obj6_2.name); 
+
+//----------------------------Question => 6.3---------------------------
+// 1. Create the object7_1 object
+const object7_1User6_3= {
+  name: "Testarossa",
+  age: 28,
+  city: "Ahmedabad"
+};
+const jsonString = JSON.stringify(object7_1User6_3);
+
+const parsedUser6_3 = JSON.parse(jsonString);
+
+parsedUser6_3.city = "Mumbai";
+
+console.log("object7_1:", object7_1User6_3);
+console.log("Modified:", parsedUser6_3);
+
+const combined = { object7_1User6_3, parsedUser6_3 };
+console.log("Combined:", combined);
+
+//----------------------------Question => 6.4---------------------------
+const JSON6_4 = '{"name": "Riya", "marks": 88}';
+const student6_4 = JSON.parse(JSON6_4);
+console.log(student6_4.marks); 
+
+//----------------------------Question => 6.5---------------------------
+var student6_5 = { name: "Sneha", marks: 91 };
+var str6_5 = JSON.stringify(student6_5);
+console.log(str6_5);
+// {"name":"Sneha","marks":91}
+
+//----------------------------Question => 6.6---------------------------
+var jsonStr6_6 = '{"name":"Ravi","age":23}';
+var obj6_6 = JSON.parse(jsonStr6_6);
+console.log(obj6_6.name);
+// Ravi
+
+//----------------------------Question => 6.7---------------------------
+// JavaScript Object: A live, working container inside your code that holds both information (properties) and actions (functions).
+// JSON (JavaScript Object Notation): A simple, universal plain-text format used to store and send pure data from one computer or programming language to another
+// It is for data, not actions, JSON is for carry pure facts (like names, numbers, and lists), not instructions on how to do things.
+
+
+// ====================================================================================================================================
+// Section 7: Shallow Copy vs Deep Copy
+// ====================================================================================================================================
+
+//----------------------------Question => 7.1---------------------------
+var object7_1 = {
+    name: "Maki Zenin",
+    address: {
+         city: "Kyoto" }
+};
+
+
+//----------------------------Question => 7.2---------------------------
+var shallow7_1 = Object.assign({}, object7_1);
+shallow7_1.address.city = "Tokyo";
+console.log(object7_1.address.city);  
+
+
+var deep7_2 = JSON.parse(JSON.stringify(object7_1));
+deep7_2.address.city = "Shibuya";
+console.log(object7_1.address.city); 
+
+//----------------------------Question => 7.3 (Deep Copy with JSON.parse / JSON.stringify)----------------------------
+var user7_3 = {
+    name: "Ayanokoji",
+    address: {
+        city: "Tokyo",
+        pin: 1000001
+    }
+};
+var deep7_3 = JSON.parse(JSON.stringify(user7_3));
+deep7_3.address.city = "Osaka";
+console.log(user7_3.address.city); // Tokyo (original is unaffected because address is a new object in the deep copy)
+
+//----------------------------Question => 7.4 (Object with Array - Shallow Copy)----------------------------
+var bag7_4 = {
+    owner: "Nobara",
+    items: ["Hammer", "Nails"]
+};
+var shallow7_4 = { ...bag7_4 };
+shallow7_4.items.push("Straw Doll");
+console.log(bag7_4.items);     // [ 'Hammer', 'Nails', 'Straw Doll' ]
+console.log(shallow7_4.items); // [ 'Hammer', 'Nails', 'Straw Doll' ]
+// Pushing into shallow7_4.items mutates bag7_4.items because top-level spread only copies the array reference.
+
+//----------------------------Question => 7.5 (Nested Object - Shallow vs Deep Copy Comparison)----------------------------
+var profile7_5 = {
+    name: "Itadori",
+    stats: {
+        level: 5,
+        location: { city: "Sendai" }
+    }
+};
+
+var shallow7_5 = Object.assign({}, profile7_5);
+var deep7_5 = JSON.parse(JSON.stringify(profile7_5));
+
+shallow7_5.name = "Megumi"; // Top-level property on shallow copy does not change original.name
+shallow7_5.stats.level = 10; // Nested object is shared, so original.stats.level becomes 10
+deep7_5.stats.location.city = "Shinjuku"; // Deep copy has its own nested objects, so original stays "Sendai"
+
+console.log(profile7_5.name);               // Itadori
+console.log(profile7_5.stats.level);          // 10
+console.log(profile7_5.stats.location.city); // Sendai
+
+//----------------------------Question => 7.6 (Predict Output - Shallow Copy)----------------------------
+var original7_6 = { name: "Priya", address: { city: "Surat" } };
+var shallow7_6 = Object.assign({}, original7_6);
+shallow7_6.address.city = "Ahmedabad";
+console.log(original7_6.address.city);
+// Output: Ahmedabad
+
+//----------------------------Question => 7.7 (Predict Output - Deep Copy)----------------------------
+var original7_7 = { name: "Priya", address: { city: "Surat" } };
+var deep7_7 = JSON.parse(JSON.stringify(original7_7));
+deep7_7.address.city = "Rajkot";
+console.log(original7_7.address.city);
+// Output: Surat
+
+//----------------------------Question => 7.8 (Theory: Shallow Copy vs Deep Copy)----------------------------
+// Shallow Copy duplicates only the top-level properties of an object or array; nested objects/arrays still share the same memory reference.
+// Deep Copy duplicates the object/array and every nested object/array recursively so changes in the copy never affect the original.
+// Prefer a deep copy when working with nested structures (like state, config, or form data) that you want to modify safely without mutating the source.
+// Note: JSON.parse(JSON.stringify()) is quick for plain data, though it drops functions/undefined and converts Dates to strings (structuredClone is often preferred in modern JS).
+
+
+// ====================================================================================================================================
+// Section 8: Nested Objects, Arrays of Objects & Complex Structures
+// ====================================================================================================================================
+
+//----------------------------Question => 8.1 (Nested Student Object)----------------------------
+var student8_1 = {
+    name: "Dev",
+    address: {
+        city: "Ahmedabad",
+        pincode: 380001
+    }
+};
+console.log(student8_1.address.city); // Ahmedabad
+
+//----------------------------Question => 8.2 (Array of Student Objects)----------------------------
+var students8_2 = [
+    { name: "Aarav", marks: 84 },
+    { name: "Diya", marks: 91 },
+    { name: "Kabir", marks: 78 }
+];
+console.log(students8_2[1].name); // Diya
+
+//----------------------------Question => 8.3 (push() and Update First Student's Marks)----------------------------
+students8_2.push({ name: "Nisha", marks: 89 });
+students8_2[0].marks = 90;
+console.log(students8_2);
+// First student's marks updated to 90, and Nisha added at index 3.
+
+//----------------------------Question => 8.4 (Batch Object with Array of Students)----------------------------
+var batch8_4 = {
+    batchName: "Full Stack Cohort 1",
+    students: [
+        { name: "Riya", marks: 92 },
+        { name: "Vikram", marks: 81 }
+    ]
+};
+console.log(batch8_4.students[0].name); // Riya
+
+//----------------------------Question => 8.5 (Predict Output - Nested Object Mutation)----------------------------
+var student8_5 = {
+    name: "Rohan",
+    address: { city: "Pune", pincode: 411001 }
+};
+console.log(student8_5.address.city);
+student8_5.address.city = "Mumbai";
+console.log(student8_5.address.city);
+// Output:
+// Pune
+// Mumbai
+
+//----------------------------Question => 8.6 (Predict Output - Array of Objects push())----------------------------
+var students8_6 = [
+    { name: "Meera", marks: 88 },
+    { name: "Kabir", marks: 76 }
+];
+students8_6.push({ name: "Ananya", marks: 92 });
+console.log(students8_6[2].name);
+// Output: Ananya
+
+//----------------------------Question => 8.7 (Theory: Nested Objects & Arrays of Objects)----------------------------
+// A nested object is an object stored as a property value inside another object (for example, an address object inside a student object).
+// Arrays of objects model collections of structured records where each item shares similar fields, making filtering, sorting, and rendering easy.
+// Real-life example: An e-commerce shopping cart where each item is an object ({ productId, name, price, quantity }) inside a cart items array.
+
+// 
