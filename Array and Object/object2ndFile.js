@@ -278,3 +278,19 @@ for (let i = 0; i < Students.length; i++) {
 // // Add an address object inside each student.
 
 // console.log(Object.keys[Students] + "=>" + Object.keys[Students])
+
+let institute = {
+    name : "IIT Gandhinagar",
+    dept : {
+        students : [
+            {name : "Naruto" , marks : 57, rollNo : 26},
+            {name : "Hinata", marks : 81, rollNo : 5},
+            {name : "Sakura", marks : 76, rollNo : 7},
+            {name : "Sasuke", marks : 96, rollNo : 2},
+            {name : "Shikamaru", marks : 98, rollNo : 1}
+        ]
+    }
+}
+for(let i = 0 ; i < institute.dept.students.length; i++){
+    console.log(institute.dept.students[i].name , " => ", institute.dept.students[i].marks)
+}

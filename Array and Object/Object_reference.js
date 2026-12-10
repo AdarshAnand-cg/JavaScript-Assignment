@@ -142,7 +142,7 @@ let jsondata = `{"name":"Snehal", "marks" : "100"}`
 let data_of_student = JSON.parse(jsondata)
 console.log(jsondata,data_of_student)
 
-//Shallow Copy
+
 const profile1 = {
     name : "Shyam",
     age : 23,
@@ -153,9 +153,91 @@ const profile1 = {
         pinCode : 345634
     }
 }
+//Shallow Copy
+console.log(`---------------------------------------------------------------------`)
 const profile2 = {...profile1};
 profile2.name = "Tarak Mehta"
 profile2.address.city.town = "Banglore"
 console.log(profile1,profile2)
+console.log(`---------------------------------------------------------------------`)
+//Deep Copy
+console.log(`---------------------------------------------------------------------`)
+var profile2_2 = JSON.parse(JSON.stringify(profile1))
+profile2_2.address.city.town = "Pune"
+profile2_2.address.pinCode = 234567
+console.log(profile1, profile2_2)
+console.log(`---------------------------------------------------------------------`)
+
+var original = {
+    name: "Priya",
+    address: { city: "Surat" }
+};
+
+// Shallow Copy
+console.log(`=================Shallow Copy==========================`)
+var shallow = Object.assign({}, original);
+shallow.address.city = "Ahmedabad";
+console.log(original.address.city);   // Ahmedabad
 
 // Deep Copy
+console.log(`=================Deep Copy==========================`)
+var deep = JSON.parse(JSON.stringify(original));
+deep.address.city = "Rajkot";
+console.log(original.address.city);   // Ahmedabad
+
+
+/////////////////////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+const profile = {
+    address : {
+        city : "Ahmedabad",
+        "pin code" : 234567
+    },
+    authicationDetails : {
+        registeredAt : "2nd Aug 2026",
+        loggedIn : "15th Aug 2026"
+        }
+    }
+    console.log(`---------------------------------------------------------------------`)
+    for (let key in profile.authicationDetails){
+        console.log(`${key} :- ${profile.authicationDetails[key]}` )
+    }
+    console.log(`---------------------------------------------------------------------`)
+    for (let key in profile.address){
+        console.log(`${key} :- ${profile.address[key]}` )
+    }
+    console.log(`---------------------------------------------------------------------`)
+var students = [
+    { name: "Meera", marks: 88 },
+    { name: "Kabir", marks: 76 },
+    { name: "Ananya", marks: 97 }
+];
+// console.log(students[0]);         // first object
+// console.log(students[1]["name"]);    // Kabir
+// students.splice(1,1)
+// console.log(students)
+
+for (let i = 0; i < students.length; i++){
+    console.log(students[i].name+": "+students[i].marks)
+    if(students[i].name == "Ananya"){
+        console.log(students[i].name  + " ->" + "Found The student." + "\n"+" And her Marks is "+ students[i]["marks"] )
+    }else{
+        console.log(students[i])
+    }
+}
+
+students.push({name: "Heer", marks: 98}) 
+students.push({name: "Rohan", marks: 100})
+for (let i = 0; i<  students.length; i++){
+    if (students[i].marks >= 95){
+        console.log(`The Toppers Are ${students[i].name} => ${students[i].marks}`)
+    }   
+}
+students.sort(function(a,b){
+    return b.marks - a.marks
+})
+console.log(students)
+let method2 = [...students].sort(function(a,b){
+    return b.name - a.name
+})
+console.log(method2)
+

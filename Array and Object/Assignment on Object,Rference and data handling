@@ -38,7 +38,7 @@ var b1_5 = a1_5;
 b1_5 = 60;
 console.log(a1_5);
 console.log(b1_5);
-// 60
+// 40
 // 60
 
 
@@ -96,6 +96,7 @@ let object2_4 = {name : "Ruby Hosino", marks : 78}
 function function2_4(newObject2_4){
     newObject2_4 = object2_4
 }
+console.log(object2_4)
 
 
 //----------------------------Question => 2.5----------------------------
@@ -153,7 +154,7 @@ console.log(number3_4)
 var str = "Hello";
 str[0] = "h";
 console.log(str);
-// hello
+// Hello
 
 //----------------------------Question => 3.6----------------------------
 var book = { title: "JS" };
@@ -246,13 +247,13 @@ var s1_5_2 = {
     name : "Mai Karuijawa",
     marks : 85
 }
-var copyS1_5_2 = {...s1_5_1};
+var copyS1_5_2 = {...s1_5_2};
 copyS1_5_2.marks = 91
 console.log(s1_5_2,copyS1_5_2)
 
 //----------------------------Question => 5.3----------------------------
 let arr1_5_3 = [10, 20, 30]
-arr2_5_3 = arr1_5_3.slice(0,0);
+arr2_5_3 = arr1_5_3.slice(1,1);
 arr2_5_3.push(40)
 console.log(arr1_5_3,arr2_5_3)
 
@@ -490,4 +491,3 @@ console.log(students8_6[2].name);
 // Arrays of objects model collections of structured records where each item shares similar fields, making filtering, sorting, and rendering easy.
 // Real-life example: An e-commerce shopping cart where each item is an object ({ productId, name, price, quantity }) inside a cart items array.
 
-// 
