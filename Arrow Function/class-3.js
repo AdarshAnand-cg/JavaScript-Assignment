@@ -42,8 +42,15 @@ let cart = {
     {name : "Samsung TV", price: 55000, category: "Electronics"}
     ]
 }
-total = cart.products.reduce((acc,curr) => {!acc[curr.category] ? acc[curr.category] = [] : null 
-    acc[curr.category].push(curr.name)
+total = cart.products.reduce((acc,curr) => {!acc[curr.category] ? acc[curr.category] = "" : null 
+    acc[curr.category] = (curr.name +", " + acc[curr.category] )
     return acc},{})
 console.log(total)
 for(const key in total){console.log(key , "=> ",total[key],join="")}
+
+let fruits = ["Apple", "Banana", "Apple", "Grapes", "Banana", "Apple"]
+
+A = fruits.reduce((acc, curr) => {acc[curr] == undefined? acc[curr] = 1 : acc[curr] += 1 
+    return acc
+},{})
+console.log(A)

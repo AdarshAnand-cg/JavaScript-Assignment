@@ -586,5 +586,122 @@ console.log(result8C_7);
 //     { product: 'Headphones', price: 2500, quantity: 1 }
 // ]
 
+// ====================================================================================================================================
+// Section 8 => Arrow Functions with Array Methods[D. reduce()]
+// ====================================================================================================================================
+
+//-------------------------------Question-8D.1----------------------------------
+const fruits8D = ["Apple", "Banana", "Mango", "Apple", "Orange"];
+
+const result8D = fruits8D.reduce((acc, fruit) => {
+    return acc + fruit + " ";
+}, "");
+
+console.log(result8D);
+
+// Output
+// Apple Banana Mango Apple Orange
+
+//-------------------------------Question-8D.2----------------------------------
+const numbers8D = [5, 10, 15, 20];
+
+const total8D = numbers8D.reduce((sum, num) => {
+    return sum + num;   //return keyword is inserted for debugging 
+}, 0);
+
+console.log(total8D);
+// Output :- 5+10+15+20
+// 50
+
+//-------------------------------Question-8D.3----------------------------------
+// The Purpose of reduce method is to find any output which is single value from any array like counting any characters or frequency of value
+
+//-------------------------------Question-8D.4----------------------------------
+const str = "CodingGita"
+let letters = str.split("")
+let output = letters.reduce((acc,curr) => {acc[curr] == undefined ? acc[curr] = 1 : acc[curr] += 1
+    return acc
+},{})
+
+for(let key in output){
+    console.log(`${key} : ${output[key]}`)
+}
+
+//-------------------------------Question-8D.5----------------------------------
+let array8D = [2, 3, 4, 5]
+let product8D = array8D.reduce((acc,curr) => acc * curr ,1)
+console.log(product8D)
+
+//-------------------------------Question-8D.6----------------------------------
+const cart8D = {
+    id: 101,
+    items: [
+        { product: "Laptop", price: 45000, quantity: 1 },
+        { product: "Mouse", price: 800, quantity: 2 },
+        { product: "Keyboard", price: 1500, quantity: 1 },
+        { product: "Headphones", price: 2500, quantity: 1 }
+    ]
+};
+
+let total8D_6 = cart8D.items.reduce((acc,curr) => {acc += curr.price * curr.quantity
+    return acc
+},0)
+console.log(total8D_6)
+
+//-------------------------------Question-8D.7----------------------------------
+const data = {
+    movies: [
+        { name: "Dangal", rating: 8.3, yearOfRelease: 2016 },
+        { name: "Inception", rating: 8.8, yearOfRelease: 2010 },
+        { name: "3 Idiots", rating: 8.4, yearOfRelease: 2009 },
+        { name: "Interstellar", rating: 8.7, yearOfRelease: 2014 },
+        { name: "Avatar", rating: 7.9, yearOfRelease: 2009 }
+    ]
+};
+
+let output8D = data.movies.reduce((acc,curr) => {!acc[curr.yearOfRelease] ? acc[curr.yearOfRelease] = [] : null
+    acc[curr.yearOfRelease].push(curr.name)
+    return acc  
+},{})
+
+for(key in output8D){
+    console.log(key," : ",String(output8D[key]))
+}
 
 
+// EXTRAS
+let numbersE = [1, 2, 3, 2, 4, 1, 2, 5, 3, 1];
+let output1E = numbersE.reduce((acc,curr) => {!acc[curr] ? acc[curr] = 1 : acc[curr] += 1
+    return acc
+},{})
+for( i in output1E){
+    console.log(i + ":" + output1E[i]  )
+}
+
+let numbers2E = [45, 12, 89, 34, 67, 5, 100, 23];
+let output2E = numbers2E.reduce((acc,curr) => {
+    if(curr > acc.max){
+        acc.max = curr
+    }
+    if(curr < acc.min){
+        acc.min = curr
+    }
+},{
+    max: numbers2E[0],
+    min: numbers2E[0]
+})
+console.log(output2E)
+
+let students = [
+  { name: "Aman", grade: "A" },
+  { name: "Rahul", grade: "B" },
+  { name: "Priya", grade: "A" },
+  { name: "Neha", grade: "C" },
+  { name: "Rohit", grade: "B" }
+];
+
+let outputE = students.reduce((acc,curr) => {!acc[curr.grade] ? acc[curr.grade] = [] : null
+    acc[curr.grade].push(curr.name)
+    return acc
+},{})
+console.log(outputE)
