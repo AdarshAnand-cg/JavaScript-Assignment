@@ -34,23 +34,23 @@ console.log(sum(...nums));   //It unpack the nums array and perform the function
 console.log(Math.max(...[85, 92, 78]));  //using ... let choose each element of the array for maximum value
 console.log(Math.min(...[12,34,23,23,45,89]))
 
-let employee = {
-    company : "Arvon Pvt. Ltd",
-    info : [
-        {name : "Ayush", salary : 56000},
-        {name : "Aman", salary : 54500},
-        {name : "Aakash", salary : 49000},
-        {name : "Arnav", salary : 60000},
-        {name : "Aakrish", salary : 54500},
-        {name : "Abhay", salary : 80000},
-        {name : "Amit", salary : 45600},
-        {name : "Abhishek",salary : 105000}
-    ]
-}
-let salaries = []
-for(i in employee.info){salaries.push(employee.info[i].salary)
-    a = Math.max(...salaries)
-    employee.info[i].salary == a ? b = employee.info[i].name : null}
-total = salaries.reduce((acc,c) => acc += c)
-console.log(`Total Salary : ₹${total}\nAverage Salary : ₹${(total/Number(i)+1).toFixed(2)}\nHighest One : ${b} => ₹${a}`)
+// let employee = {
+//     company : "Arvon Pvt. Ltd",
+//     info : [
+//         {name : "Ayush", salary : 56000},
+//         {name : "Aman", salary : 54500},
+//         {name : "Aakash", salary : 49000},
+//         {name : "Arnav", salary : 60000},
+//         {name : "Aakrish", salary : 54500},
+//         {name : "Abhay", salary : 80000},
+//         {name : "Amit", salary : 45600},
+//         {name : "Abhishek",salary : 105000}
+//     ]
+// }
+// let salaries = []
+// for(i in employee.info){salaries.push(employee.info[i].salary)
+//     a = Math.max(...salaries)
+//     employee.info[i].salary == a ? b = employee.info[i].name : null}
+// total = salaries.reduce((acc,c) => acc += c)
+// console.log(`Total Salary : ₹${total}\nAverage Salary : ₹${(total/Number(i)+1).toFixed(2)}\nHighest One : ${b} => ₹${a}`)
 
