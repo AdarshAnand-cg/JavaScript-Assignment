@@ -56,17 +56,90 @@
 // arr[arr.length] = 40;
 // console.log(arr)
 
-student=["a","b","c","d","e"]
-for(const i of student){
-    console.log(i)
+// student=["a","b","c","d","e"]
+// for(const i of student){
+//     console.log(i)
+// }
+// let sum=0
+// let marks = [90,72,85,53,65]
+// let highest = -Infinity
+// let lowest = Infinity
+// for(const mark of marks){
+//     highest = mark > highest ? mark : highest
+//     lowest = mark < lowest ? mark : lowest
+//     sum+=mark
+// }
+// console.log(`The Highest Number Among Them is ${highest}The Lowest Number Among Them is ${lowest}\n`)
+
+// const text = "racecar"
+// console.log(text.slice(1,8))
+// // a = [...text]
+// // b = [...text].reverse()
+// // if (a === b){
+// //     console.log("Palindrome")
+// }
+// let arr = [1,2,10,12,5]
+// console.log(arr.sort((a,b) => a-b))
+
+const original = {
+  name: "Alice",
+  scores: [10, 20],
+  address: { city: "Ahmedabad" }
+};
+
+// const shallowCopy = {...original}
+// shallowCopy.address.city = "Patna"
+const deepCopy = JSON.parse(JSON.stringify(original));
+
+// Modifying nested properties will not affect the original
+deepCopy.address.city = "Mumbai";
+
+// console.log(original.address.city); // "Ahmedabad"
+// console.log(deepCopy.address.city); // "Mumbai"
+console.log(original,deepCopy)
+
+let str = "racecar"
+if (str  === [...str].reverse().join("")){
+  console.log("Palindrome")
 }
-let sum=0
-let marks = [90,72,85,53,65]
-let highest = -Infinity
-let lowest = Infinity
-for(const mark of marks){
-    highest = mark > highest ? mark : highest
-    lowest = mark < lowest ? mark : lowest
-    sum+=mark
+// console.log(reverse)
+
+let num = 1234
+console.log()
+
+
+let arr = [1, 45, 78, 89, 94, 94, 91]
+let largest = -Infinity
+let secondLargest = -Infinity
+for (let i = 0; i < arr.length; i++){
+  if (arr[i] > largest){
+    secondLargest = largest
+    largest = arr[i]
+  }
+  else if(arr[i] > secondLargest  &&  arr[i] < largest){
+    secondLargest = arr[i]
+  }
 }
-console.log(`The Highest Number Among Them is ${highest}The Lowest Number Among Them is ${lowest}\n`)
+console.log(secondLargest)
+
+// const s = 153;
+// let string = String(s);
+
+// console.log([...string].reduce((acc,curr) => acc+curr**s.length,0===153))
+// // console.log(a)
+
+const s = String(153);
+if([...s].reduce((t, d) => t + d ** s.length, 0) === Number(s)){
+  console.log("It is Armstrong Number")
+}
+
+
+let count = 0
+setInterval(() => {
+  console.log()
+}, 3000);
+
+setTimeout(() =>{
+  console.log("Program Ended")
+})
+console.log("Program is processing")

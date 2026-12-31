@@ -241,3 +241,19 @@ let method2 = [...students].sort(function(a,b){
 })
 console.log(method2)
 
+
+let student1 = {
+    name:"Ichika Amasawa",
+    status : "White Room Student",
+    generation : "5th generation",
+    address : {
+        city : "Tokyo",
+        country : "Japan"
+    }
+}
+
+let student2 = {...student1}
+student2.name = "Kiyotaka Ayanokoji"
+student2.generation = "4th generation"
+student2.address.city = "Kyoto"  // Here Even After Changing in 2nd student address/cityy ,then it also make changes in 1st student's Address's city because of shallow copy. in shallow copy ,inn nested object case , it only copies reference , but for parent object it copies all details and if changes is done then it only affect the change in the second 
+console.log(student1,student2)

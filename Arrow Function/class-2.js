@@ -98,3 +98,16 @@ for(let i of sales){
     }
 }
 console.log(output)
+
+// filter()
+let cart = {
+    products : [
+        {name : "Headphone", price : 1200 , rating : 4.3},
+        {name : "Mobile", price : 12000 , rating : 4.9},
+        {name : "Notebooke", price : 120 , rating : 4.7},
+        {name : "Jeans", price : 1500 , rating : 4.8}
+    ]
+}
+
+let filteredData = cart.products.filter(product => product.price <= 5000 && product.rating >= 4.5)
+console.log(filteredData)
